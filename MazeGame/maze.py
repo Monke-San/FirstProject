@@ -2,14 +2,13 @@ import random
 
 
 class Maze:
-    """Создаёт, хранит и отображает лабиринт."""
+    """Создаёт и хранит данные лабиринта."""
 
     WALL = "█"
     FLOOR = " "
     EXIT = "E"
 
     def __init__(self, width: int, height: int):
-        # Для алгоритма генерации удобнее использовать нечётные размеры.
         self.width = width if width % 2 == 1 else width + 1
         self.height = height if height % 2 == 1 else height + 1
         self.grid = []
@@ -63,18 +62,3 @@ class Maze:
 
     def is_exit(self, x: int, y: int) -> bool:
         return (x, y) == self.exit
-
-    def draw(self, player):
-        """Печатает лабиринт с учётом позиции игрока."""
-        for y, row in enumerate(self.grid):
-            line = []
-            for x, cell in enumerate(row):
-                if (x, y) == (player.x, player.y):
-                    line.append("@")
-                elif cell == self.EXIT:
-                    line.append("E")
-                elif cell == self.WALL:
-                    line.append(self.WALL)
-                else:
-                    line.append(" ")
-            print("".join(line))
